@@ -1,0 +1,848 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+  <link rel="stylesheet" href="_ds/shamim-design-system-a1d75559-95fb-454c-97ec-b76f4be458a7/tokens/fonts.css">
+  <link rel="stylesheet" href="_ds/shamim-design-system-a1d75559-95fb-454c-97ec-b76f4be458a7/tokens/colors.css">
+  <link rel="stylesheet" href="_ds/shamim-design-system-a1d75559-95fb-454c-97ec-b76f4be458a7/tokens/typography.css">
+  <link rel="stylesheet" href="_ds/shamim-design-system-a1d75559-95fb-454c-97ec-b76f4be458a7/tokens/spacing.css">
+  <link rel="stylesheet" href="_ds/shamim-design-system-a1d75559-95fb-454c-97ec-b76f4be458a7/tokens/radius.css">
+  <link rel="stylesheet" href="_ds/shamim-design-system-a1d75559-95fb-454c-97ec-b76f4be458a7/tokens/shadows.css">
+  <link rel="stylesheet" href="_ds/shamim-design-system-a1d75559-95fb-454c-97ec-b76f4be458a7/styles.css">
+  <script src="_ds/shamim-design-system-a1d75559-95fb-454c-97ec-b76f4be458a7/_ds_bundle.js"></script>
+  <style>
+    body { margin: 0; font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif; background: var(--color-bg); color: var(--color-heading); -webkit-font-smoothing: antialiased; }
+    * { box-sizing: border-box; }
+    @keyframes floatY { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-10px); } }
+    @keyframes marquee { 0% { transform: translateX(0); } 100% { transform: translateX(-50%); } }
+    @keyframes fadeInUp { from { opacity: 0; transform: translateY(24px); } to { opacity: 1; transform: translateY(0); } }
+  </style>
+</helmet>
+
+<div style="{{ themeVarsStyle }}">
+
+  <a href="#main" style="position:absolute; left:-9999px; top:0; background:var(--color-primary); color:#fff; padding:12px 20px; borderRadius:8px; zIndex:200;" style-focus="left:16px; top:16px;">Skip to content</a>
+
+  <!-- NAVBAR -->
+  <header style="{{ navbarStyle }}" role="banner">
+    <div style="max-width:1280px; margin:0 auto; padding:0 24px; height:76px; display:flex; align-items:center; justify-content:space-between;">
+      <a href="#top" aria-label="Flowlane home" style="display:flex; align-items:center; gap:10px; text-decoration:none; color:var(--color-heading);">
+        <span style="width:34px; height:34px; borderRadius:10px; background:linear-gradient(135deg,var(--color-primary),var(--color-secondary)); display:flex; align-items:center; justify-content:center; boxShadow:0 6px 16px rgba(108,99,255,0.35);">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none"><path d="M4 12h6l2 4 4-10 2 6h2" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </span>
+        <span style="font-weight:700; font-size:20px; letter-spacing:-0.3px;">Flowlane</span>
+      </a>
+
+      <nav aria-label="Primary" style="{{ desktopNavStyle }}">
+        <sc-for list="{{ navLinks }}" as="link" hint-placeholder-count="5">
+          <a href="{{ link.href }}" style="color:var(--neutral-600); text-decoration:none; font-size:15px; font-weight:500;" style-hover="color:var(--color-primary);">{{ link.label }}</a>
+        </sc-for>
+      </nav>
+
+      <div style="{{ desktopNavStyle }}">
+        <x-import component-from-global-scope="ShamimDesignSystem_a1d755.Button" from="./_ds/shamim-design-system-a1d75559-95fb-454c-97ec-b76f4be458a7/_ds_bundle.js" variant="primary" size="sm" onClick="{{ goPricing }}" hint-size="150px,44px">Start Free Trial</x-import>
+      </div>
+
+      <button aria-label="Toggle menu" aria-expanded="{{ mobileMenuOpen }}" onClick="{{ toggleMobileMenu }}" style="{{ mobileMenuBtnStyle }}">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none"><path d="M4 7h16M4 12h16M4 17h16" stroke="var(--color-heading)" stroke-width="2" stroke-linecap="round"/></svg>
+      </button>
+    </div>
+
+    <sc-if value="{{ isMobile }}" hint-placeholder-val="{{ false }}">
+      <sc-if value="{{ mobileMenuOpen }}" hint-placeholder-val="{{ false }}">
+        <div style="display:flex; flex-direction:column; padding:8px 24px 20px; gap:4px; borderTop:1px solid var(--color-border); background:#fff;">
+          <sc-for list="{{ navLinks }}" as="link" hint-placeholder-count="5">
+            <a href="{{ link.href }}" onClick="{{ toggleMobileMenu }}" style="color:var(--neutral-600); text-decoration:none; font-size:16px; font-weight:500; padding:12px 0; borderBottom:1px solid var(--color-surface);">{{ link.label }}</a>
+          </sc-for>
+          <div style="marginTop:12px;">
+            <x-import component-from-global-scope="ShamimDesignSystem_a1d755.Button" from="./_ds/shamim-design-system-a1d75559-95fb-454c-97ec-b76f4be458a7/_ds_bundle.js" variant="primary" size="md" onClick="{{ goPricing }}" hint-size="100%,52px">Start Free Trial</x-import>
+          </div>
+        </div>
+      </sc-if>
+    </sc-if>
+  </header>
+
+  <main id="main" style="display:block; paddingTop:76px;">
+  <div id="top"></div>
+
+  <!-- HERO -->
+  <section style="position:relative; padding:{{ heroTopPad }} 24px 0; background:radial-gradient(120% 100% at 50% 0%, var(--color-primary-surface,#F4F3FF) 0%, #FFFFFF 55%); overflow:hidden;">
+    <div aria-hidden="true" style="position:absolute; top:-100px; left:-140px; width:460px; height:460px; borderRadius:50%; background:radial-gradient(circle, color-mix(in oklch, var(--color-primary) 35%, transparent), transparent 70%); filter:blur(55px);"></div>
+    <div aria-hidden="true" style="position:absolute; top:40px; right:-160px; width:520px; height:520px; borderRadius:50%; background:radial-gradient(circle, color-mix(in oklch, var(--color-secondary) 30%, transparent), transparent 70%); filter:blur(65px);"></div>
+
+    <div style="max-width:1440px; margin:0 auto; position:relative; padding-top:56px; padding-bottom:64px;">
+      <div style="max-width:760px; margin:0 auto; text-align:center; position:relative;">
+        <div data-reveal="1" style="display:inline-flex; marginBottom:28px;">
+          <x-import component-from-global-scope="ShamimDesignSystem_a1d755.Badge" from="./_ds/shamim-design-system-a1d75559-95fb-454c-97ec-b76f4be458a7/_ds_bundle.js" tone="primary" dot="{{ true }}" hint-size="auto,26px">Now with AI-assisted workflows</x-import>
+        </div>
+
+        <h1 data-reveal="1" style="font-size:clamp(34px, 5.2vw, var(--text-display-size,64px)); font-weight:800; lineHeight:1.08; letterSpacing:-1.5px; margin:0 auto 24px; color:var(--color-heading);">
+          One calm workspace<br />for your team's best work
+        </h1>
+        <p data-reveal="1" style="font-size:var(--text-body-lg-size,18px); lineHeight:1.6; color:var(--color-body); maxWidth:560px; margin:0 auto 36px;">
+          Flowlane brings tasks, docs, and conversations together so your team ships faster with far less busywork.
+        </p>
+
+        <div data-reveal="1" style="display:flex; gap:16px; justifyContent:center; flexWrap:wrap;">
+          <x-import component-from-global-scope="ShamimDesignSystem_a1d755.Button" from="./_ds/shamim-design-system-a1d75559-95fb-454c-97ec-b76f4be458a7/_ds_bundle.js" variant="primary" size="lg" onClick="{{ goPricing }}" hint-size="200px,60px">Start Free Trial</x-import>
+          <x-import component-from-global-scope="ShamimDesignSystem_a1d755.Button" from="./_ds/shamim-design-system-a1d75559-95fb-454c-97ec-b76f4be458a7/_ds_bundle.js" variant="outline" size="lg" onClick="{{ goDemo }}" hint-size="160px,60px">Watch Demo</x-import>
+        </div>
+      </div>
+
+      <!-- Floating glass badges -->
+      <sc-for list="{{ floatingBadges }}" as="fb" hint-placeholder-count="7">
+        <div aria-hidden="true" style="{{ fb.style }}">
+          <span style="width:18px; height:18px; display:flex; alignItems:center; justifyContent:center; borderRadius:6px; background:color-mix(in oklch, var(--color-primary) 14%, transparent); flexShrink:0;" dangerouslySetInnerHTML="{{ fb.icon }}"></span>
+          {{ fb.label }}
+        </div>
+      </sc-for>
+
+      <!-- Dashboard device frame -->
+      <div data-reveal="1" style="position:relative; maxWidth:1160px; margin:56px auto -140px; padding:14px; borderRadius:32px; background:rgba(255,255,255,0.55); backdropFilter:blur(14px); WebkitBackdropFilter:blur(14px); border:1px solid rgba(255,255,255,0.6); boxShadow:0 50px 100px -30px rgba(16,24,40,0.28);">
+        <div style="{{ dashboardFloatStyle }}">
+        <div style="background:#fff; borderRadius:22px; boxShadow:0 1px 0 rgba(16,24,40,0.04), 0 0 0 1px var(--color-border); overflow:hidden; textAlign:left;">
+          <div style="display:flex; align-items:center; gap:16px; padding:14px 20px; borderBottom:1px solid var(--color-border);">
+            <span style="fontSize:15px; fontWeight:700; color:var(--color-heading);">Flowlane</span>
+            <span style="display:flex; alignItems:center; gap:20px; marginLeft:20px; fontSize:13px; color:var(--color-body); fontWeight:500;">
+              <span style="color:var(--color-heading); fontWeight:700;">Dashboard</span><span>Tasks</span><span>Reports</span><span>Goals</span>
+            </span>
+            <span style="marginLeft:auto; display:flex; alignItems:center; gap:14px;">
+              <span style="width:180px; height:30px; borderRadius:8px; background:var(--color-surface); display:flex; alignItems:center; padding:0 10px; fontSize:12px; color:var(--color-body);">
+                <svg width="13" height="13" viewBox="0 0 24 24" fill="none" style="marginRight:6px;"><circle cx="11" cy="11" r="7" stroke="#98A2B3" stroke-width="2"/><path d="M21 21l-4.3-4.3" stroke="#98A2B3" stroke-width="2" stroke-linecap="round"/></svg>
+                Search tasks
+              </span>
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none"><path d="M18 8a6 6 0 10-12 0c0 3.5-1 5-2 6h16c-1-1-2-2.5-2-6z" stroke="#667085" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/><path d="M9.5 20a2.5 2.5 0 005 0" stroke="#667085" stroke-width="1.8" stroke-linecap="round"/></svg>
+              <span style="width:30px; height:30px; borderRadius:50%; background:linear-gradient(135deg,var(--color-primary),var(--color-secondary)); color:#fff; fontSize:12px; fontWeight:700; display:flex; alignItems:center; justifyContent:center;">SK</span>
+            </span>
+          </div>
+          <div style="display:flex;">
+            <div style="width:64px; padding:20px 0; display:flex; flexDirection:column; alignItems:center; gap:22px; borderRight:1px solid var(--color-border); background:var(--color-surface);">
+              <sc-for list="{{ sidebarIcons }}" as="icon" hint-placeholder-count="5">
+                <span style="{{ icon.style }}"></span>
+              </sc-for>
+            </div>
+            <div style="flex:1; padding:20px 24px 24px;">
+              <div style="display:grid; gridTemplateColumns:repeat(auto-fit, minmax(150px,1fr)); gap:14px; marginBottom:18px;">
+                <sc-for list="{{ heroStatCards }}" as="hs" hint-placeholder-count="4">
+                  <div style="background:var(--color-surface); borderRadius:14px; padding:14px;">
+                    <div style="fontSize:12px; color:var(--color-body); marginBottom:4px;">{{ hs.label }}</div>
+                    <div style="display:flex; alignItems:baseline; gap:6px;">
+                      <span style="fontSize:20px; fontWeight:700; color:var(--color-heading);">{{ hs.value }}</span>
+                      <span style="fontSize:12px; fontWeight:600; color:{{ hs.trendColor }};">{{ hs.trend }}</span>
+                    </div>
+                  </div>
+                </sc-for>
+              </div>
+              <div style="display:grid; gridTemplateColumns:repeat(auto-fit, minmax(180px,1fr)); gap:16px;">
+                <sc-for list="{{ kanbanColumns }}" as="col" hint-placeholder-count="4">
+                  <div style="background:var(--color-surface); borderRadius:16px; padding:14px;">
+                    <div style="display:flex; alignItems:center; justifyContent:space-between; marginBottom:12px;">
+                      <span style="fontSize:13px; fontWeight:700; color:var(--color-heading);">{{ col.title }}</span>
+                      <span style="fontSize:11px; fontWeight:700; color:var(--color-body); background:var(--color-border); padding:2px 8px; borderRadius:10px;">{{ col.count }}</span>
+                    </div>
+                    <sc-for list="{{ col.cards }}" as="card" hint-placeholder-count="2">
+                      <div style="background:#fff; borderRadius:12px; padding:10px 12px; marginBottom:10px; boxShadow:0 1px 3px rgba(16,24,40,0.06);">
+                        <div style="marginBottom:6px; display:inline-block;">
+                          <x-import component-from-global-scope="ShamimDesignSystem_a1d755.Tag" from="./_ds/shamim-design-system-a1d75559-95fb-454c-97ec-b76f4be458a7/_ds_bundle.js" color="{{ card.tagColor }}" hint-size="auto,22px">{{ card.tag }}</x-import>
+                        </div>
+                        <div style="fontSize:12.5px; fontWeight:600; color:var(--color-heading);">{{ card.title }}</div>
+                      </div>
+                    </sc-for>
+                  </div>
+                </sc-for>
+              </div>
+            </div>
+          </div>
+        </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- LOGO CLOUD -->
+  <section aria-label="Trusted by" style="padding:200px 24px 64px; background:#fff; border-bottom:1px solid var(--color-border);">
+    <div style="max-width:1280px; margin:0 auto; text-align:center;">
+      <p style="fontSize:14px; fontWeight:600; color:var(--color-body); letterSpacing:0.5px; textTransform:uppercase; marginBottom:28px;">Trusted by thousands of businesses</p>
+      <div style="{{ trustedLogosRowStyle }}">
+        <sc-for list="{{ trustedLogos }}" as="logo" hint-placeholder-count="6">
+          <span style="display:flex; alignItems:center; padding:14px 26px; borderRadius:var(--radius-lg,20px); border:1px solid var(--color-border); background:var(--color-surface); fontSize:19px; fontWeight:700; color:#98A2B3; letterSpacing:-0.5px; whiteSpace:nowrap; filter:grayscale(1); flexShrink:0;">{{ logo }}</span>
+        </sc-for>
+      </div>
+    </div>
+  </section>
+
+  <!-- FEATURES -->
+  <section id="features" style="padding:var(--section-py,120px) 24px; background:#FFFFFF;">
+    <div style="max-width:1280px; margin:0 auto;">
+      <div data-reveal="1" style="textAlign:center; maxWidth:680px; margin:0 auto 64px;">
+        <span style="fontSize:14px; fontWeight:700; color:var(--color-primary); letterSpacing:0.5px; textTransform:uppercase;">Features</span>
+        <h2 style="fontSize:clamp(28px,4vw,48px); fontWeight:800; letterSpacing:-1px; margin:12px 0 16px; color:var(--color-heading);">Everything your team needs, nothing it doesn't</h2>
+        <p style="fontSize:18px; color:var(--color-body); lineHeight:1.6;">Purpose-built tools that stay out of the way until the moment you need them.</p>
+      </div>
+
+      <div style="display:grid; gridTemplateColumns:repeat(auto-fit, minmax(300px,1fr)); gap:24px;">
+        <div data-reveal="1" style="gridColumn:span 2; background:var(--color-surface); borderRadius:20px; padding:32px; border:1px solid var(--color-border);" style-hover="transform:translateY(-4px); boxShadow:0 20px 40px rgba(16,24,40,0.08);">
+          <h3 style="fontSize:20px; fontWeight:700; margin:0 0 8px; color:var(--color-heading);">Smart Task Organization</h3>
+          <p style="fontSize:15px; color:var(--color-body); lineHeight:1.6; marginBottom:24px; maxWidth:420px;">Create, categorize, and prioritize work with flexible lists, boards, and timelines that adapt to how your team thinks.</p>
+          <div style="background:#fff; borderRadius:16px; padding:20px; border:1px solid var(--color-border);">
+            <div style="display:flex; justifyContent:space-between; alignItems:center; marginBottom:16px;">
+              <div>
+                <div style="fontSize:12px; color:var(--color-body);">Current total</div>
+                <div style="fontSize:24px; fontWeight:700; color:var(--color-heading);">128 tasks</div>
+              </div>
+              <span style="fontSize:12px; fontWeight:600; color:var(--color-primary); background:rgba(108,99,255,0.08); padding:6px 12px; borderRadius:20px;">View details</span>
+            </div>
+<x-import component-from-global-scope="ShamimDesignSystem_a1d755.ProgressBar" from="./_ds/shamim-design-system-a1d75559-95fb-454c-97ec-b76f4be458a7/_ds_bundle.js" segments="{{ taskSegments }}" height="10" hint-size="100%,10px"></x-import>
+          </div>
+        </div>
+
+        <div data-reveal="1" style="background:var(--color-surface); borderRadius:20px; padding:32px; border:1px solid var(--color-border);" style-hover="transform:translateY(-4px); boxShadow:0 20px 40px rgba(16,24,40,0.08);">
+          <h3 style="fontSize:20px; fontWeight:700; margin:0 0 8px; color:var(--color-heading);">Automated Workflows</h3>
+          <p style="fontSize:15px; color:var(--color-body); lineHeight:1.6; marginBottom:20px;">Trigger reminders, approvals, and hand-offs automatically as work moves forward.</p>
+          <div style="background:#fff; borderRadius:16px; padding:16px; border:1px solid var(--color-border); display:flex; flexDirection:column; gap:10px;">
+            <sc-for list="{{ workflowSteps }}" as="wf" hint-placeholder-count="3">
+              <div style="display:flex; alignItems:center; gap:10px;">
+                <span style="width:22px; height:22px; borderRadius:7px; background:{{ wf.bg }}; display:flex; alignItems:center; justifyContent:center; flexShrink:0;">
+                  <svg width="12" height="12" viewBox="0 0 24 24" fill="none"><path d="M5 13l4 4L19 7" stroke="{{ wf.color }}" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                </span>
+                <span style="fontSize:13px; color:var(--neutral-600); fontWeight:500;">{{ wf.label }}</span>
+              </div>
+            </sc-for>
+          </div>
+        </div>
+
+        <div data-reveal="1" style="background:var(--color-surface); borderRadius:20px; padding:32px; border:1px solid var(--color-border);" style-hover="transform:translateY(-4px); boxShadow:0 20px 40px rgba(16,24,40,0.08);">
+          <h3 style="fontSize:20px; fontWeight:700; margin:0 0 8px; color:var(--color-heading);">File &amp; Comment Sync</h3>
+          <p style="fontSize:15px; color:var(--color-body); lineHeight:1.6; marginBottom:20px;">Every file, thread, and decision lives next to the work it belongs to.</p>
+          <div style="background:#fff; borderRadius:16px; padding:16px; border:1px solid var(--color-border);">
+            <sc-for list="{{ comments }}" as="c" hint-placeholder-count="3">
+              <div style="display:flex; gap:10px; marginBottom:12px;">
+                <x-import component-from-global-scope="ShamimDesignSystem_a1d755.Avatar" from="./_ds/shamim-design-system-a1d75559-95fb-454c-97ec-b76f4be458a7/_ds_bundle.js" name="{{ c.name }}" index="{{ c.idx }}" size="sm" hint-size="28px,28px"></x-import>
+                <div>
+                  <div style="fontSize:12.5px; fontWeight:600; color:var(--color-heading);">{{ c.name }}</div>
+                  <div style="fontSize:12px; color:var(--color-body);">{{ c.text }}</div>
+                </div>
+              </div>
+            </sc-for>
+          </div>
+        </div>
+
+        <div data-reveal="1" style="gridColumn:span 2; background:var(--color-surface); borderRadius:20px; padding:32px; border:1px solid var(--color-border); display:flex; gap:32px; flexWrap:wrap; alignItems:center;" style-hover="transform:translateY(-4px); boxShadow:0 20px 40px rgba(16,24,40,0.08);">
+          <div style="flex:1; minWidth:220px;">
+            <h3 style="fontSize:20px; fontWeight:700; margin:0 0 8px; color:var(--color-heading);">Real-Time Progress Tracking</h3>
+            <p style="fontSize:15px; color:var(--color-body); lineHeight:1.6;">Live status indicators and milestone tracking keep everyone aligned without status meetings.</p>
+          </div>
+          <div style="flex:1; minWidth:260px; background:#fff; borderRadius:16px; padding:16px; border:1px solid var(--color-border);">
+            <sc-for list="{{ projects }}" as="p" hint-placeholder-count="3">
+              <div style="marginBottom:14px;">
+                <div style="display:flex; justifyContent:space-between; fontSize:12.5px; fontWeight:600; color:var(--color-heading); marginBottom:6px;"><span>{{ p.name }}</span><span style="color:var(--color-body); fontWeight:500;">{{ p.pct }}%</span></div>
+                <x-import component-from-global-scope="ShamimDesignSystem_a1d755.ProgressBar" from="./_ds/shamim-design-system-a1d75559-95fb-454c-97ec-b76f4be458a7/_ds_bundle.js" value="{{ p.pct }}" height="8" hint-size="100%,8px"></x-import>
+              </div>
+            </sc-for>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- STATS -->
+  <section id="benefits" ref="{{ statsRef }}" style="padding:var(--section-py,100px) 24px; background:var(--color-surface);">
+    <div style="max-width:1280px; margin:0 auto;">
+      <div data-reveal="1" style="textAlign:center; maxWidth:680px; margin:0 auto 56px;">
+        <span style="fontSize:14px; fontWeight:700; color:var(--color-primary); letterSpacing:0.5px; textTransform:uppercase;">Why teams switch</span>
+        <h2 style="fontSize:clamp(28px,4vw,48px); fontWeight:800; letterSpacing:-1px; margin:12px 0 16px; color:var(--color-heading);">Results teams feel in week one</h2>
+      </div>
+      <div style="display:grid; gridTemplateColumns:repeat(auto-fit, minmax(240px,1fr)); gap:24px;">
+        <sc-for list="{{ statsDisplay }}" as="s" hint-placeholder-count="4">
+          <div data-reveal="1">
+            <x-import component-from-global-scope="ShamimDesignSystem_a1d755.StatCard" from="./_ds/shamim-design-system-a1d75559-95fb-454c-97ec-b76f4be458a7/_ds_bundle.js" value="{{ s.display }}" label="{{ s.label }}" hint-size="100%,140px"></x-import>
+          </div>
+        </sc-for>
+      </div>
+    </div>
+  </section>
+
+  <!-- HOW IT WORKS -->
+  <section id="how-it-works" style="padding:var(--section-py,120px) 24px; background:#fff;">
+    <div style="max-width:1280px; margin:0 auto;">
+      <div data-reveal="1" style="textAlign:center; maxWidth:680px; margin:0 auto 64px;">
+        <span style="fontSize:14px; fontWeight:700; color:var(--color-primary); letterSpacing:0.5px; textTransform:uppercase;">How it works</span>
+        <h2 style="fontSize:clamp(28px,4vw,48px); fontWeight:800; letterSpacing:-1px; margin:12px 0 16px; color:var(--color-heading);">Get your team running in three steps</h2>
+      </div>
+      <div style="display:grid; gridTemplateColumns:{{ howItWorksGrid }}; gap:48px; alignItems:center;">
+        <div data-reveal="1" style="background:linear-gradient(160deg,var(--color-primary),var(--color-secondary)); borderRadius:24px; padding:28px; boxShadow:0 30px 60px -15px rgba(108,99,255,0.4);">
+          <div style="background:#fff; borderRadius:16px; padding:20px; display:flex; flexDirection:column; gap:12px;">
+            <div style="display:flex; alignItems:center; gap:8px; marginBottom:6px;">
+              <span style="width:9px; height:9px; borderRadius:50%; background:#F97066;"></span>
+              <span style="width:9px; height:9px; borderRadius:50%; background:#FDB022;"></span>
+              <span style="width:9px; height:9px; borderRadius:50%; background:#32D583;"></span>
+            </div>
+            <sc-for list="{{ setupRows }}" as="row" hint-placeholder-count="4">
+              <div style="display:flex; alignItems:center; gap:12px; padding:10px; borderRadius:10px; background:{{ row.bg }};">
+                <span style="width:30px; height:30px; borderRadius:8px; background:{{ row.iconBg }};"></span>
+                <div style="flex:1;">
+                  <div style="height:8px; width:{{ row.w1 }}; borderRadius:4px; background:#D0D5DD; marginBottom:6px;"></div>
+                  <div style="height:6px; width:{{ row.w2 }}; borderRadius:4px; background:var(--color-border);"></div>
+                </div>
+              </div>
+            </sc-for>
+          </div>
+        </div>
+        <div style="display:flex; flexDirection:column; gap:20px;">
+          <sc-for list="{{ steps }}" as="step" hint-placeholder-count="3">
+            <div data-reveal="1" style="display:flex; gap:20px; padding:24px; borderRadius:20px; background:var(--color-surface); border:1px solid var(--color-border);">
+              <span style="width:44px; height:44px; borderRadius:14px; background:linear-gradient(135deg,var(--color-primary),var(--color-secondary)); color:#fff; fontWeight:700; fontSize:15px; display:flex; alignItems:center; justifyContent:center; flexShrink:0;">{{ step.num }}</span>
+              <div>
+                <h3 style="fontSize:18px; fontWeight:700; margin:0 0 6px; color:var(--color-heading);">{{ step.title }}</h3>
+                <p style="fontSize:15px; color:var(--color-body); lineHeight:1.6; margin:0;">{{ step.desc }}</p>
+              </div>
+            </div>
+          </sc-for>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- TESTIMONIALS -->
+  <section id="testimonials" style="padding:var(--section-py,120px) 24px; background:var(--color-surface);">
+    <div style="max-width:1280px; margin:0 auto;">
+      <div data-reveal="1" style="textAlign:center; maxWidth:680px; margin:0 auto 56px;">
+        <span style="fontSize:14px; fontWeight:700; color:var(--color-primary); letterSpacing:0.5px; textTransform:uppercase;">Testimonials</span>
+        <h2 style="fontSize:clamp(28px,4vw,48px); fontWeight:800; letterSpacing:-1px; margin:12px 0 16px; color:var(--color-heading);">Loved by teams who ship</h2>
+      </div>
+      <div style="display:grid; gridTemplateColumns:repeat(auto-fit, minmax(300px,1fr)); gap:24px;">
+        <sc-for list="{{ testimonialsDisplay }}" as="t" hint-placeholder-count="3">
+          <div data-reveal="1" style="background:#fff; borderRadius:20px; padding:32px; border:1px solid var(--color-border); opacity:{{ t.opacity }}; transition:opacity 0.5s ease, transform 0.5s ease; transform:{{ t.transform }};" style-hover="boxShadow:0 20px 40px rgba(16,24,40,0.08);">
+            <div style="display:flex; gap:3px; marginBottom:16px;">
+              <sc-for list="{{ t.stars }}" as="star" hint-placeholder-count="5">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="#F79009"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87L18.18 21 12 17.77 5.82 21 7 14.14l-5-4.87 6.91-1.01L12 2z"/></svg>
+              </sc-for>
+            </div>
+            <p style="fontSize:15.5px; color:var(--neutral-600); lineHeight:1.7; marginBottom:24px;">"{{ t.quote }}"</p>
+            <div style="display:flex; alignItems:center; gap:12px;">
+              <x-import component-from-global-scope="ShamimDesignSystem_a1d755.Avatar" from="./_ds/shamim-design-system-a1d75559-95fb-454c-97ec-b76f4be458a7/_ds_bundle.js" name="{{ t.name }}" index="{{ t.avatarIndex }}" size="md" hint-size="40px,40px"></x-import>
+              <div>
+                <div style="fontSize:14px; fontWeight:700; color:var(--color-heading);">{{ t.name }}</div>
+                <div style="fontSize:13px; color:var(--color-body);">{{ t.role }}</div>
+              </div>
+            </div>
+          </div>
+        </sc-for>
+      </div>
+      <div style="display:flex; justifyContent:center; gap:8px; marginTop:32px;">
+        <sc-for list="{{ testimonialDots }}" as="dot" hint-placeholder-count="3">
+          <button aria-label="{{ dot.label }}" onClick="{{ dot.onClick }}" style="width:8px; height:8px; borderRadius:50%; border:none; padding:0; cursor:pointer; background:{{ dot.bg }};"></button>
+        </sc-for>
+      </div>
+    </div>
+  </section>
+
+  <!-- PRICING -->
+  <section id="pricing" style="padding:var(--section-py,120px) 24px; background:#fff;">
+    <div style="max-width:1280px; margin:0 auto;">
+      <div data-reveal="1" style="textAlign:center; maxWidth:680px; margin:0 auto 56px;">
+        <span style="fontSize:14px; fontWeight:700; color:var(--color-primary); letterSpacing:0.5px; textTransform:uppercase;">Pricing</span>
+        <h2 style="fontSize:clamp(28px,4vw,48px); fontWeight:800; letterSpacing:-1px; margin:12px 0 16px; color:var(--color-heading);">Simple pricing that scales with you</h2>
+        <p style="fontSize:18px; color:var(--color-body);">No hidden fees. Cancel anytime.</p>
+      </div>
+      <div style="display:grid; gridTemplateColumns:repeat(auto-fit, minmax(280px,1fr)); gap:24px; alignItems:start;">
+        <sc-for list="{{ pricingPlans }}" as="plan" hint-placeholder-count="3">
+          <div data-reveal="1" style="{{ plan.cardStyle }}" style-hover="transform:translateY(-6px);">
+            <sc-if value="{{ plan.popular }}" hint-placeholder-val="{{ false }}">
+              <span style="position:absolute; top:-14px; left:50%; transform:translateX(-50%);">
+                <x-import component-from-global-scope="ShamimDesignSystem_a1d755.Badge" from="./_ds/shamim-design-system-a1d75559-95fb-454c-97ec-b76f4be458a7/_ds_bundle.js" tone="primary" hint-size="auto,26px">Most Popular</x-import>
+              </span>
+            </sc-if>
+            <h3 style="fontSize:20px; fontWeight:700; margin:8px 0 4px; color:{{ plan.textColor }};">{{ plan.name }}</h3>
+            <p style="fontSize:14px; color:{{ plan.mutedColor }}; marginBottom:20px;">{{ plan.tagline }}</p>
+            <div style="display:flex; alignItems:baseline; gap:6px; marginBottom:24px;">
+              <span style="fontSize:44px; fontWeight:800; color:{{ plan.textColor }}; letterSpacing:-1px;">${{ plan.price }}</span>
+              <span style="fontSize:15px; color:{{ plan.mutedColor }};">/month</span>
+            </div>
+            <x-import component-from-global-scope="ShamimDesignSystem_a1d755.Button" from="./_ds/shamim-design-system-a1d75559-95fb-454c-97ec-b76f4be458a7/_ds_bundle.js" variant="{{ plan.buttonVariant }}" size="md" onClick="{{ plan.onCta }}" style="{{ ctaBlockStyle }}" hint-size="100%,52px">{{ plan.cta }}</x-import>
+            <div style="height:1px; background:{{ plan.dividerColor }}; margin:28px 0 20px;"></div>
+            <div style="display:flex; flexDirection:column; gap:14px;">
+              <sc-for list="{{ plan.features }}" as="feat" hint-placeholder-count="5">
+                <div style="display:flex; alignItems:center; gap:10px;">
+                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none"><path d="M5 13l4 4L19 7" stroke="{{ plan.checkColor }}" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                  <span style="fontSize:14.5px; color:{{ plan.textColor }};">{{ feat }}</span>
+                </div>
+              </sc-for>
+            </div>
+          </div>
+        </sc-for>
+      </div>
+    </div>
+  </section>
+
+  <!-- FAQ -->
+  <section id="faq" style="padding:var(--section-py,120px) 24px; background:var(--color-surface);">
+    <div style="max-width:800px; margin:0 auto;">
+      <div data-reveal="1" style="textAlign:center; marginBottom:56px;">
+        <span style="fontSize:14px; fontWeight:700; color:var(--color-primary); letterSpacing:0.5px; textTransform:uppercase;">FAQ</span>
+        <h2 style="fontSize:clamp(28px,4vw,48px); fontWeight:800; letterSpacing:-1px; margin:12px 0 0; color:var(--color-heading);">Questions, answered</h2>
+      </div>
+      <div style="display:flex; flexDirection:column; gap:12px;">
+        <sc-for list="{{ faqsDisplay }}" as="f" hint-placeholder-count="5">
+          <div data-reveal="1" style="background:#fff; borderRadius:16px; border:1px solid var(--color-border); overflow:hidden;">
+            <button onClick="{{ f.onToggle }}" aria-expanded="{{ f.isOpen }}" style="width:100%; textAlign:left; background:none; border:none; cursor:pointer; padding:20px 24px; display:flex; justifyContent:space-between; alignItems:center; gap:16px; font-family:inherit;">
+              <span style="fontSize:16px; fontWeight:600; color:var(--color-heading);">{{ f.question }}</span>
+              <span style="{{ f.chevronStyle }}">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none"><path d="M6 9l6 6 6-6" stroke="var(--color-primary)" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
+              </span>
+            </button>
+            <div style="{{ f.panelStyle }}">
+              <p style="fontSize:15px; color:var(--color-body); lineHeight:1.7; padding:0 24px 20px; margin:0;">{{ f.answer }}</p>
+            </div>
+          </div>
+        </sc-for>
+      </div>
+    </div>
+  </section>
+
+  <!-- FINAL CTA -->
+  <section id="contact" style="padding:var(--section-py,100px) 24px; background:linear-gradient(135deg,var(--color-primary),var(--color-secondary)); position:relative; overflow:hidden;">
+    <div aria-hidden="true" style="position:absolute; top:-100px; right:-100px; width:360px; height:360px; borderRadius:50%; background:rgba(255,255,255,0.12); filter:blur(20px);"></div>
+    <div data-reveal="1" style="max-width:720px; margin:0 auto; textAlign:center; position:relative;">
+      <h2 style="fontSize:clamp(28px,4.5vw,44px); fontWeight:800; letterSpacing:-1px; color:#fff; margin:0 0 16px;">Ready to simplify how your team works?</h2>
+      <p style="fontSize:18px; color:rgba(255,255,255,0.85); marginBottom:36px;">Join thousands of teams already running their work on Flowlane. Free for 14 days, no card required.</p>
+      <div style="display:flex; gap:16px; justifyContent:center; flexWrap:wrap;">
+        <x-import component-from-global-scope="ShamimDesignSystem_a1d755.Button" from="./_ds/shamim-design-system-a1d75559-95fb-454c-97ec-b76f4be458a7/_ds_bundle.js" variant="secondary" size="lg" onClick="{{ goPricing }}" hint-size="200px,60px">Start Free Trial</x-import>
+        <a href="#contact" style="text-decoration:none; padding:16px 32px; borderRadius:var(--radius-pill,9999px); background:rgba(255,255,255,0.12); color:#fff; fontWeight:700; fontSize:16px; border:1px solid rgba(255,255,255,0.4); display:inline-flex; alignItems:center; justifyContent:center; textAlign:center;" style-hover="background:rgba(255,255,255,0.2);">Talk to Sales</a>
+      </div>
+    </div>
+  </section>
+
+  </main>
+
+  <!-- FOOTER -->
+  <footer style="background:var(--color-heading); padding:72px 24px 32px; color:#98A2B3;">
+    <div style="max-width:1280px; margin:0 auto;">
+      <div style="display:grid; gridTemplateColumns:repeat(auto-fit, minmax(180px,1fr)); gap:32px; marginBottom:56px;">
+        <div>
+          <div style="display:flex; alignItems:center; gap:10px; marginBottom:16px;">
+            <span style="width:32px; height:32px; borderRadius:9px; background:linear-gradient(135deg,var(--color-primary),var(--color-secondary)); display:flex; alignItems:center; justifyContent:center;">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none"><path d="M4 12h6l2 4 4-10 2 6h2" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </span>
+            <span style="fontSize:18px; fontWeight:700; color:#fff;">Flowlane</span>
+          </div>
+          <p style="fontSize:14px; lineHeight:1.6; maxWidth:240px;">The calm workspace for teams who ship. Tasks, docs, and conversations in one place.</p>
+        </div>
+        <sc-for list="{{ footerCols }}" as="col" hint-placeholder-count="3">
+          <div>
+            <h3 style="fontSize:14px; fontWeight:700; color:#fff; marginBottom:16px;">{{ col.title }}</h3>
+            <div style="display:flex; flexDirection:column; gap:12px;">
+              <sc-for list="{{ col.links }}" as="link" hint-placeholder-count="4">
+                <a href="{{ link.href }}" style="fontSize:14px; color:#98A2B3; text-decoration:none;" style-hover="color:#C7BFFF;">{{ link.label }}</a>
+              </sc-for>
+            </div>
+          </div>
+        </sc-for>
+      </div>
+      <div style="borderTop:1px solid rgba(255,255,255,0.1); paddingTop:24px; display:flex; justifyContent:space-between; alignItems:center; flexWrap:wrap; gap:16px;">
+        <p style="fontSize:13px; margin:0;">© 2026 Flowlane, Inc. All rights reserved.</p>
+        <div style="display:flex; gap:12px;">
+          <sc-for list="{{ socials }}" as="s" hint-placeholder-count="3">
+            <a href="{{ s.href }}" aria-label="{{ s.label }}" style="width:36px; height:36px; borderRadius:10px; background:rgba(255,255,255,0.08); display:flex; alignItems:center; justifyContent:center; textDecoration:none;" style-hover="background:rgba(108,99,255,0.3);" dangerouslySetInnerHTML="{{ s.html }}"></a>
+          </sc-for>
+        </div>
+      </div>
+    </div>
+  </footer>
+</div>
+
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props="{
+  &quot;accentColor&quot;: {&quot;editor&quot;:&quot;color&quot;,&quot;default&quot;:&quot;#6C63FF&quot;,&quot;options&quot;:[&quot;#6C63FF&quot;,&quot;#12B76A&quot;,&quot;#0EA5E9&quot;],&quot;tsType&quot;:&quot;string&quot;,&quot;section&quot;:&quot;Theme&quot;},
+  &quot;radiusScale&quot;: {&quot;editor&quot;:&quot;enum&quot;,&quot;default&quot;:&quot;Default&quot;,&quot;options&quot;:[&quot;Compact&quot;,&quot;Default&quot;,&quot;Bold&quot;],&quot;tsType&quot;:&quot;string&quot;,&quot;section&quot;:&quot;Theme&quot;},
+  &quot;shadowStyle&quot;: {&quot;editor&quot;:&quot;enum&quot;,&quot;default&quot;:&quot;Soft&quot;,&quot;options&quot;:[&quot;Flat&quot;,&quot;Soft&quot;,&quot;Elevated&quot;],&quot;tsType&quot;:&quot;string&quot;,&quot;section&quot;:&quot;Theme&quot;},
+  &quot;typeScale&quot;: {&quot;editor&quot;:&quot;enum&quot;,&quot;default&quot;:&quot;Default&quot;,&quot;options&quot;:[&quot;Compact&quot;,&quot;Default&quot;,&quot;Large&quot;],&quot;tsType&quot;:&quot;string&quot;,&quot;section&quot;:&quot;Theme&quot;},
+  &quot;sectionSpacing&quot;: {&quot;editor&quot;:&quot;enum&quot;,&quot;default&quot;:&quot;Default&quot;,&quot;options&quot;:[&quot;Cozy&quot;,&quot;Default&quot;,&quot;Spacious&quot;],&quot;tsType&quot;:&quot;string&quot;,&quot;section&quot;:&quot;Theme&quot;},
+  &quot;animationsEnabled&quot;: {&quot;editor&quot;:&quot;boolean&quot;,&quot;default&quot;:true,&quot;tsType&quot;:&quot;boolean&quot;,&quot;section&quot;:&quot;Motion&quot;}
+}">
+class Component extends DCLogic {
+  state = {
+    mobileMenuOpen: false,
+    activeFaq: 0,
+    testimonialIndex: 0,
+    statCounts: [0, 0, 0, 0],
+    scrolled: false,
+    isMobile: typeof window !== 'undefined' && window.innerWidth <= 900
+  };
+
+  navLinksData = [
+    { label: 'Features', href: '#features' },
+    { label: 'Benefits', href: '#benefits' },
+    { label: 'Pricing', href: '#pricing' },
+    { label: 'Testimonials', href: '#testimonials' },
+    { label: 'Contact', href: '#contact' }
+  ];
+
+  statsData = [
+    { target: 42, decimals: 0, suffix: '%', label: 'Faster time-to-ship after switching to Flowlane' },
+    { target: 3.5, decimals: 1, suffix: 'x', label: 'Higher team alignment on live plans and priorities' },
+    { target: 99.9, decimals: 1, suffix: '%', label: 'Platform uptime, even during peak usage' },
+    { target: 12000, decimals: 0, suffix: '+', label: 'Active teams running their work on Flowlane' }
+  ];
+
+  stepsData = [
+    { num: '01', title: 'Connect your tools', desc: 'Import tasks and files from the tools you already use in a single click.' },
+    { num: '02', title: 'Organize the work', desc: 'Arrange boards, timelines, and owners the way your team actually operates.' },
+    { num: '03', title: 'Ship with confidence', desc: 'Track progress live and catch blockers before they slow anyone down.' }
+  ];
+
+  testimonialsData = [
+    { name: 'Priya Nair', role: 'Head of Product, Solace', quote: 'Flowlane cut our weekly status meeting to zero. Everyone can just look at the board.', initials: 'PN', color: '#6C63FF' },
+    { name: 'Marcus Ellery', role: 'Engineering Lead, Vertex', quote: 'The automated hand-offs alone saved our team six hours a week. It just gets out of the way.', initials: 'ME', color: '#8B7DFF' },
+    { name: 'Sofia Delgado', role: 'Ops Director, Amberly', quote: 'We tried four tools before this one. Flowlane is the first one the whole team actually kept using.', initials: 'SD', color: '#C7BFFF' }
+  ];
+
+  pricingData = [
+    { name: 'Starter', tagline: 'For small teams getting organized', price: 19, popular: false, cta: 'Start Free Trial', features: ['Up to 10 members', 'Unlimited boards', 'Basic automations', 'Email support'] },
+    { name: 'Growth', tagline: 'For teams scaling their workflow', price: 49, popular: true, cta: 'Start Free Trial', features: ['Up to 50 members', 'Advanced automations', 'Real-time analytics', 'Priority support', 'Custom fields'] },
+    { name: 'Scale', tagline: 'For organizations running at scale', price: 99, popular: false, cta: 'Talk to Sales', features: ['Unlimited members', 'SSO & advanced security', 'Dedicated success manager', 'Custom integrations', 'SLA guarantee'] }
+  ];
+
+  faqsData = [
+    { question: 'Can I try Flowlane before paying?', answer: 'Yes — every plan starts with a 14-day free trial, no credit card required. You can invite your whole team during the trial.' },
+    { question: 'Can I switch plans later?', answer: 'Absolutely. You can upgrade, downgrade, or cancel at any time from your billing settings, and changes take effect immediately.' },
+    { question: 'Does Flowlane integrate with our existing tools?', answer: 'Flowlane connects with the calendars, storage, and chat tools most teams already use, with more integrations added regularly.' },
+    { question: 'Is my data secure?', answer: 'All data is encrypted in transit and at rest. Growth and Scale plans add SSO and advanced access controls for larger organizations.' },
+    { question: 'What kind of support do you offer?', answer: 'Every plan includes email support; Growth and Scale plans add priority response times and a dedicated success contact.' }
+  ];
+
+  footerColsData = [
+    { title: 'Product', links: [{ label: 'Features', href: '#features' }, { label: 'Pricing', href: '#pricing' }, { label: 'How it works', href: '#how-it-works' }] },
+    { title: 'Company', links: [{ label: 'About', href: '#' }, { label: 'Careers', href: '#' }, { label: 'Contact', href: '#contact' }] },
+    { title: 'Resources', links: [{ label: 'Blog', href: '#' }, { label: 'Guides', href: '#' }, { label: 'FAQ', href: '#faq' }] }
+  ];
+
+  socialsData = [
+    { label: 'Twitter', href: '#', svg: '<svg width="16" height="16" viewBox="0 0 24 24" fill="none"><path d="M22 5.9c-.7.3-1.5.6-2.3.7.8-.5 1.5-1.3 1.8-2.3-.8.5-1.7.8-2.6 1a4.1 4.1 0 0 0-7 3.7A11.6 11.6 0 0 1 3.4 4.6a4.1 4.1 0 0 0 1.3 5.5c-.7 0-1.3-.2-1.9-.5v.1c0 2 1.4 3.6 3.3 4a4.1 4.1 0 0 1-1.9.1 4.1 4.1 0 0 0 3.8 2.9A8.2 8.2 0 0 1 2 18.4a11.6 11.6 0 0 0 6.3 1.8c7.5 0 11.6-6.2 11.6-11.6v-.5c.8-.6 1.5-1.3 2-2.1z" fill="#fff"/></svg>' },
+    { label: 'LinkedIn', href: '#', svg: '<svg width="16" height="16" viewBox="0 0 24 24" fill="none"><path d="M4.98 3.5a2.5 2.5 0 1 1 0 5 2.5 2.5 0 0 1 0-5zM3 9h4v12H3zM10 9h3.8v1.7h.05c.5-1 1.8-2 3.7-2 4 0 4.7 2.6 4.7 6V21h-4v-5.3c0-1.3 0-3-1.8-3s-2.1 1.4-2.1 2.9V21h-4z" fill="#fff"/></svg>' },
+    { label: 'GitHub', href: '#', svg: '<svg width="16" height="16" viewBox="0 0 24 24" fill="none"><path d="M12 2a10 10 0 0 0-3.2 19.5c.5.1.7-.2.7-.5v-1.7c-2.8.6-3.4-1.3-3.4-1.3-.4-1.2-1-1.5-1-1.5-.9-.6.1-.6.1-.6 1 .1 1.5 1 1.5 1 .9 1.5 2.3 1.1 2.9.8.1-.7.4-1.1.6-1.4-2.2-.2-4.6-1.1-4.6-5 0-1.1.4-2 1-2.7-.1-.2-.5-1.3.1-2.7 0 0 .8-.3 2.7 1a9.6 9.6 0 0 1 5 0c1.9-1.3 2.7-1 2.7-1 .6 1.4.2 2.5.1 2.7.6.7 1 1.6 1 2.7 0 3.9-2.4 4.7-4.6 5 .4.3.7.9.7 1.9v2.8c0 .3.2.6.7.5A10 10 0 0 0 12 2z" fill="#fff"/></svg>' }
+  ];
+
+  sidebarIconsData = [
+    { color: '#6C63FF' }, { color: '#98A2B3' }, { color: '#98A2B3' }, { color: '#98A2B3' }
+  ];
+
+  kanbanColumnsData = [
+    { title: 'To Do', count: 6, cards: [
+      { tag: 'DESIGN', tagColor: '#6C63FF', tagBg: 'rgba(108,99,255,0.1)', title: 'Competitor teardown' },
+      { tag: 'RESEARCH', tagColor: '#B54708', tagBg: '#FEF0C7', title: 'User interview synthesis' }
+    ]},
+    { title: 'In Progress', count: 4, cards: [
+      { tag: 'DESIGN', tagColor: '#6C63FF', tagBg: 'rgba(108,99,255,0.1)', title: 'Dashboard UI refinement' },
+      { tag: 'ENG', tagColor: '#175CD3', tagBg: '#EFF8FF', title: 'Automation rule engine' }
+    ]},
+    { title: 'In Review', count: 3, cards: [
+      { tag: 'ENG', tagColor: '#175CD3', tagBg: '#EFF8FF', title: 'Notification service' },
+      { tag: 'QA', tagColor: '#B42318', tagBg: '#FEF3F2', title: 'Regression pass' }
+    ]},
+    { title: 'Done', count: 8, cards: [
+      { tag: 'DESIGN', tagColor: '#6C63FF', tagBg: 'rgba(108,99,255,0.1)', title: 'Onboarding flow polish' },
+      { tag: 'ENG', tagColor: '#175CD3', tagBg: '#EFF8FF', title: 'API rate limiting' }
+    ]}
+  ];
+
+  workflowStepsData = [
+    { label: 'Task assigned to owner', bg: '#EEF0FF', color: '#6C63FF' },
+    { label: 'Reviewer notified automatically', bg: '#EEF0FF', color: '#6C63FF' },
+    { label: 'Status synced to timeline', bg: '#EEF0FF', color: '#6C63FF' }
+  ];
+
+  commentsData = [
+    { name: 'Henry Mason', text: 'Pushed the updated mockups', color: '#6C63FF', initials: 'HM' },
+    { name: 'Liam Parker', text: 'Are we still on track for Friday?', color: '#F79009', initials: 'LP' },
+    { name: 'Emma Collins', text: 'Approved — nice work team', color: '#12B76A', initials: 'EC' }
+  ];
+
+  projectsData = [
+    { name: 'Support Revamp', pct: 82 },
+    { name: 'Marketing Site', pct: 56 },
+    { name: 'Mobile App v2', pct: 34 }
+  ];
+
+  setupRowsData = [
+    { bg: '#F7F8FC', iconBg: '#6C63FF', w1: '70%', w2: '45%' },
+    { bg: '#F7F8FC', iconBg: '#8B7DFF', w1: '55%', w2: '35%' },
+    { bg: '#F7F8FC', iconBg: '#C7BFFF', w1: '65%', w2: '50%' },
+    { bg: '#F7F8FC', iconBg: '#EAECF0', w1: '40%', w2: '30%' }
+  ];
+
+  logosData = ['Northwind', 'Solace', 'Vertex', 'Amberly', 'Cobalt', 'Fernwood'];
+
+  floatingBadgesData = [
+    { label: 'Analytics', top: '4%', left: '2%', dur: 5, delay: 0, icon: '<svg width="12" height="12" viewBox="0 0 24 24" fill="none"><path d="M4 20V10M12 20V4M20 20v-7" stroke="#6C63FF" stroke-width="2.4" stroke-linecap="round"/></svg>' },
+    { label: 'AI', top: '2%', right: '4%', dur: 5.5, delay: 0.3, icon: '<svg width="12" height="12" viewBox="0 0 24 24" fill="none"><path d="M12 3v3M12 18v3M4.2 4.2l2.1 2.1M17.7 17.7l2.1 2.1M3 12h3M18 12h3M4.2 19.8l2.1-2.1M17.7 6.3l2.1-2.1" stroke="#6C63FF" stroke-width="2.2" stroke-linecap="round"/><circle cx="12" cy="12" r="3.2" stroke="#6C63FF" stroke-width="2.2"/></svg>' },
+    { label: 'Dashboard', top: '22%', left: '-3%', dur: 6, delay: 0.6, icon: '<svg width="12" height="12" viewBox="0 0 24 24" fill="none"><rect x="3" y="3" width="7" height="9" rx="1.5" stroke="#6C63FF" stroke-width="2"/><rect x="14" y="3" width="7" height="5" rx="1.5" stroke="#6C63FF" stroke-width="2"/><rect x="14" y="12" width="7" height="9" rx="1.5" stroke="#6C63FF" stroke-width="2"/><rect x="3" y="16" width="7" height="5" rx="1.5" stroke="#6C63FF" stroke-width="2"/></svg>' },
+    { label: 'Security', top: '20%', right: '-2%', dur: 5.2, delay: 0.9, icon: '<svg width="12" height="12" viewBox="0 0 24 24" fill="none"><path d="M12 3l7 3v6c0 5-3.5 7.5-7 9-3.5-1.5-7-4-7-9V6l7-3z" stroke="#6C63FF" stroke-width="2"/></svg>' },
+    { label: 'QR Code', top: '40%', left: '4%', dur: 6.4, delay: 1.1, icon: '<svg width="12" height="12" viewBox="0 0 24 24" fill="none"><rect x="3" y="3" width="7" height="7" stroke="#6C63FF" stroke-width="2"/><rect x="14" y="3" width="7" height="7" stroke="#6C63FF" stroke-width="2"/><rect x="3" y="14" width="7" height="7" stroke="#6C63FF" stroke-width="2"/><path d="M14 14h3v3h-3zM19 19h2v2h-2z" stroke="#6C63FF" stroke-width="2"/></svg>' },
+    { label: 'Team', top: '38%', right: '2%', dur: 5.8, delay: 0.4, icon: '<svg width="12" height="12" viewBox="0 0 24 24" fill="none"><circle cx="9" cy="8" r="3" stroke="#6C63FF" stroke-width="2"/><path d="M3 20c0-3.3 2.7-6 6-6s6 2.7 6 6" stroke="#6C63FF" stroke-width="2" stroke-linecap="round"/><circle cx="18" cy="8" r="2.4" stroke="#6C63FF" stroke-width="1.8"/><path d="M15.5 20c0-2.6 1.6-4.7 3.8-5.4" stroke="#6C63FF" stroke-width="1.8" stroke-linecap="round"/></svg>' },
+    { label: 'API', top: '58%', left: '10%', dur: 6.2, delay: 0.7, icon: '<svg width="12" height="12" viewBox="0 0 24 24" fill="none"><path d="M8 8L4 12l4 4M16 8l4 4-4 4M14 5l-4 14" stroke="#6C63FF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>' }
+  ];
+
+  componentDidMount() {
+    this.onScroll = () => this.setState(s => (s.scrolled === window.scrollY > 10 ? null : { scrolled: window.scrollY > 10 }));
+    this.onResize = () => {
+      const m = window.innerWidth <= 900;
+      this.setState(s => (s.isMobile === m ? null : { isMobile: m, mobileMenuOpen: m ? s.mobileMenuOpen : false }));
+    };
+    window.addEventListener('scroll', this.onScroll, { passive: true });
+    window.addEventListener('resize', this.onResize);
+
+    const animOn = this.props.animationsEnabled ?? true;
+    const reveal = (el) => { el.style.opacity = '1'; el.style.transform = 'translateY(0)'; };
+    const io = animOn ? new IntersectionObserver((entries) => {
+      entries.forEach((entry) => {
+        if (entry.isIntersecting) { reveal(entry.target); io.unobserve(entry.target); }
+      });
+    }, { threshold: 0.05, rootMargin: '0px 0px -10% 0px' }) : null;
+
+    const attach = (el) => {
+      if (el.dataset.revealBound) return;
+      el.dataset.revealBound = '1';
+      if (!animOn) { reveal(el); return; }
+      const r = el.getBoundingClientRect();
+      const inView = r.top < window.innerHeight && r.bottom > 0;
+      if (inView) { reveal(el); return; }
+      el.style.opacity = '0';
+      el.style.transform = 'translateY(24px)';
+      el.style.transition = 'opacity 0.7s ease, transform 0.7s ease';
+      io.observe(el);
+    };
+
+    document.querySelectorAll('[data-reveal]').forEach(attach);
+    this.revealMutationObserver = new MutationObserver(() => {
+      document.querySelectorAll('[data-reveal]').forEach(attach);
+    });
+    this.revealMutationObserver.observe(document.body, { childList: true, subtree: true });
+    this.revealObserver = io;
+    // Safety net: never leave content permanently invisible
+    this.revealFallback = setTimeout(() => {
+      document.querySelectorAll('[data-reveal]').forEach(reveal);
+    }, 2500);
+
+    if (this.statsSectionEl) {
+      this.statsObserver = new IntersectionObserver((entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            this.animateCounters();
+            this.statsObserver.disconnect();
+          }
+        });
+      }, { threshold: 0.3 });
+      this.statsObserver.observe(this.statsSectionEl);
+    }
+
+    this.testimonialTimer = setInterval(() => {
+      this.setState((s) => ({ testimonialIndex: (s.testimonialIndex + 1) % this.testimonialsData.length }));
+    }, 5500);
+  }
+
+  componentWillUnmount() {
+    window.removeEventListener('scroll', this.onScroll);
+    window.removeEventListener('resize', this.onResize);
+    if (this.revealObserver) this.revealObserver.disconnect();
+    if (this.revealMutationObserver) this.revealMutationObserver.disconnect();
+    if (this.revealFallback) clearTimeout(this.revealFallback);
+    if (this.statsObserver) this.statsObserver.disconnect();
+    if (this.testimonialTimer) clearInterval(this.testimonialTimer);
+  }
+
+  animateCounters() {
+    const duration = 1600;
+    const start = performance.now();
+    const targets = this.statsData.map(s => s.target);
+    const step = (now) => {
+      const t = Math.min(1, (now - start) / duration);
+      const eased = 1 - Math.pow(1 - t, 3);
+      this.setState({ statCounts: targets.map(v => v * eased) });
+      if (t < 1) requestAnimationFrame(step);
+    };
+    requestAnimationFrame(step);
+  }
+
+  toggleMobileMenu = () => this.setState(s => ({ mobileMenuOpen: !s.mobileMenuOpen }));
+
+  scrollToId = (id) => {
+    this.setState({ mobileMenuOpen: false });
+    const el = document.getElementById(id);
+    if (!el) return;
+    const top = el.getBoundingClientRect().top + window.scrollY - 76;
+    window.scrollTo({ top, behavior: 'smooth' });
+  };
+
+  renderVals() {
+    const { mobileMenuOpen, activeFaq, testimonialIndex, statCounts, scrolled, isMobile } = this.state;
+
+    const accentThemes = {
+      '#6C63FF': { primary: '#6C63FF', hover: '#5851E5', active: '#4740B8', surface: '#F4F3FF', secondary: '#8B7DFF' },
+      '#12B76A': { primary: '#12B76A', hover: '#0E9F5A', active: '#087443', surface: '#ECFDF3', secondary: '#34D399' },
+      '#0EA5E9': { primary: '#0EA5E9', hover: '#0284C7', active: '#0369A1', surface: '#EFF8FF', secondary: '#38BDF8' }
+    };
+    const accent = accentThemes[this.props.accentColor] || accentThemes['#6C63FF'];
+
+    const radiusScales = {
+      Compact: { sm: '8px', md: '10px', lg: '14px' },
+      Default: { sm: '12px', md: '16px', lg: '24px' },
+      Bold: { sm: '16px', md: '22px', lg: '32px' }
+    };
+    const radius = radiusScales[this.props.radiusScale] || radiusScales.Default;
+
+    const shadowStyles = {
+      Flat: { card: 'none', hover: '0 1px 2px rgba(16,24,40,.06)' },
+      Soft: { card: '0 1px 2px rgba(16,24,40,.06),0 4px 8px -2px rgba(16,24,40,.04)', hover: '0 4px 12px rgba(16,24,40,.08),0 12px 24px -4px rgba(16,24,40,.08)' },
+      Elevated: { card: '0 4px 12px rgba(16,24,40,.08),0 12px 24px -4px rgba(16,24,40,.08)', hover: '0 12px 24px rgba(16,24,40,.12),0 28px 48px -8px rgba(16,24,40,.16)' }
+    };
+    const shadow = shadowStyles[this.props.shadowStyle] || shadowStyles.Soft;
+
+    const typeScales = {
+      Compact: { display: '52px', h1: '44px', h2: '36px', bodyLg: '16px' },
+      Default: { display: '64px', h1: '56px', h2: '48px', bodyLg: '18px' },
+      Large: { display: '76px', h1: '64px', h2: '56px', bodyLg: '20px' }
+    };
+    const type = typeScales[this.props.typeScale] || typeScales.Default;
+
+    const spacingScales = { Cozy: '80px', Default: '120px', Spacious: '160px' };
+    const sectionPy = spacingScales[this.props.sectionSpacing] || null;
+    const animOn = this.props.animationsEnabled ?? true;
+
+    const themeVarsStyle = {
+      width: '100%', overflowX: 'hidden', background: '#FFFFFF',
+      '--color-primary': accent.primary, '--color-primary-hover': accent.hover, '--color-primary-active': accent.active,
+      '--color-primary-surface': accent.surface, '--color-secondary': accent.secondary,
+      '--radius-sm': radius.sm, '--radius-md': radius.md, '--radius-lg': radius.lg,
+      '--shadow-card': shadow.card, '--shadow-card-hover': shadow.hover,
+      '--text-display-size': type.display, '--text-h1-size': type.h1, '--text-h2-size': type.h2, '--text-body-lg-size': type.bodyLg,
+      '--duration-standard': animOn ? '.3s' : '0s',
+      ...(sectionPy ? { '--section-py': sectionPy } : {})
+    };
+
+    return {
+      themeVarsStyle,
+      marqueeAnim: animOn ? 'marquee 26s linear infinite' : 'none',
+      floatAnim1: animOn ? 'floatY 4.5s ease-in-out infinite' : 'none',
+      floatAnim2: animOn ? 'floatY 5.5s ease-in-out infinite 0.6s' : 'none',
+      floatAnim3: animOn ? 'floatY 5s ease-in-out infinite 0.3s' : 'none',
+      navLinks: this.navLinksData,
+      isMobile,
+      mobileMenuOpen,
+      toggleMobileMenu: this.toggleMobileMenu,
+      goPricing: () => this.scrollToId('pricing'),
+      goDemo: () => this.scrollToId('how-it-works'),
+      goContact: () => this.scrollToId('contact'),
+      navbarStyle: {
+        position: 'fixed', top: 0, left: 0, right: 0, width: '100%', zIndex: 100, background: 'rgba(255,255,255,0.75)',
+        backdropFilter: 'blur(18px)', WebkitBackdropFilter: 'blur(18px)',
+        borderBottom: '1px solid rgba(255,255,255,0.2)',
+        boxShadow: scrolled ? '0 8px 30px rgba(16,24,40,0.08)' : '0 1px 0 rgba(16,24,40,0.03)',
+        transition: 'background 300ms ease, box-shadow 300ms ease, backdrop-filter 300ms ease'
+      },
+      desktopNavStyle: isMobile ? { display: 'none' } : { display: 'flex', alignItems: 'center', gap: '32px' },
+      mobileMenuBtnStyle: isMobile
+        ? { display: 'flex', alignItems: 'center', justifyContent: 'center', width: '40px', height: '40px', background: 'none', border: 'none', cursor: 'pointer' }
+        : { display: 'none' },
+      heroTopPad: isMobile ? '48px' : '72px',
+      sidebarIcons: this.sidebarIconsData.map(i => ({
+        style: { width: '20px', height: '20px', borderRadius: '6px', background: i.color, opacity: i.color === '#6C63FF' ? 1 : 0.3 },
+        svg: ''
+      })),
+      kanbanColumns: this.kanbanColumnsData,
+      workflowSteps: this.workflowStepsData,
+      comments: this.commentsData.map((c, i) => ({ ...c, idx: i })),
+      projects: this.projectsData,
+      ctaBlockStyle: { width: '100%' },
+      taskSegments: [
+        { value: 38, color: 'var(--color-primary)' },
+        { value: 24, color: 'var(--color-secondary)' },
+        { value: 22, color: 'var(--primary-300)' },
+        { value: 16, color: 'var(--color-border)' }
+      ],
+      trustedLogos: this.logosData,
+      trustedLogosRowStyle: isMobile
+        ? { display: 'flex', gap: '16px', overflowX: 'auto', padding: '0 4px 8px', justifyContent: 'flex-start' }
+        : { display: 'flex', gap: '16px', justifyContent: 'center', flexWrap: 'wrap' },
+      dashboardFloatStyle: { animation: animOn ? 'floatY 6s ease-in-out infinite' : 'none' },
+      floatingBadges: this.floatingBadgesData.map((b) => ({
+        label: b.label,
+        icon: { __html: b.icon },
+        style: {
+          position: 'absolute', display: isMobile ? 'none' : 'inline-flex', alignItems: 'center', gap: '8px',
+          padding: '10px 16px 10px 10px', borderRadius: 'var(--radius-lg,20px)',
+          background: 'rgba(255,255,255,0.6)', backdropFilter: 'blur(10px)', WebkitBackdropFilter: 'blur(10px)',
+          border: '1px solid rgba(255,255,255,0.7)', boxShadow: '0 12px 28px rgba(16,24,40,0.12)',
+          fontSize: '13px', fontWeight: 600, color: 'var(--neutral-600)',
+          animation: animOn ? `floatY ${b.dur}s ease-in-out infinite ${b.delay}s` : 'none',
+          top: b.top, left: b.left, right: b.right, zIndex: 2
+        }
+      })),
+      heroStatCards: [
+        { label: 'Active tasks', value: '128', trend: '+12%', trendColor: '#12B76A' },
+        { label: 'Completed', value: '86', trend: '+8%', trendColor: '#12B76A' },
+        { label: 'In review', value: '14', trend: '-2%', trendColor: '#F04438' },
+        { label: 'Team velocity', value: '94%', trend: '+5%', trendColor: '#12B76A' }
+      ],
+      statsRef: (el) => { this.statsSectionEl = el; },
+      statsDisplay: this.statsData.map((s, i) => ({
+        display: (s.decimals ? statCounts[i].toFixed(s.decimals) : Math.round(statCounts[i]).toLocaleString('en-US')) + s.suffix,
+        label: s.label
+      })),
+      howItWorksGrid: isMobile ? '1fr' : '1fr 1.1fr',
+      setupRows: this.setupRowsData,
+      steps: this.stepsData,
+      testimonialsDisplay: this.testimonialsData.map((t, i) => ({
+        ...t,
+        avatarIndex: i,
+        stars: [0, 1, 2, 3, 4],
+        opacity: 1,
+        transform: i === testimonialIndex ? 'scale(1.02)' : 'scale(1)'
+      })),
+      testimonialDots: this.testimonialsData.map((t, i) => ({
+        label: 'Show testimonial ' + (i + 1),
+        bg: i === testimonialIndex ? '#6C63FF' : '#D0D5DD',
+        onClick: () => this.setState({ testimonialIndex: i })
+      })),
+      pricingPlans: this.pricingData.map((p) => ({
+        ...p,
+        cardStyle: {
+          position: 'relative', borderRadius: 'var(--radius-lg)', padding: 'var(--space-6)',
+          background: p.popular ? 'linear-gradient(160deg,var(--color-primary),var(--color-secondary))' : '#fff',
+          border: p.popular ? 'none' : '1px solid var(--color-border)',
+          boxShadow: p.popular ? '0 30px 60px -15px rgba(108,99,255,0.45)' : 'var(--shadow-card)',
+          transform: p.popular ? 'scale(1.03)' : 'scale(1)',
+          transition: 'transform 0.3s ease'
+        },
+        textColor: p.popular ? '#fff' : 'var(--color-heading)',
+        mutedColor: p.popular ? 'rgba(255,255,255,0.75)' : 'var(--color-body)',
+        dividerColor: p.popular ? 'rgba(255,255,255,0.25)' : 'var(--color-border)',
+        checkColor: p.popular ? '#fff' : 'var(--color-primary)',
+        buttonVariant: p.popular ? 'secondary' : 'primary',
+        onCta: () => this.scrollToId('contact')
+      })),
+      faqsDisplay: this.faqsData.map((f, i) => ({
+        ...f,
+        isOpen: activeFaq === i,
+        onToggle: () => this.setState(s => ({ activeFaq: s.activeFaq === i ? -1 : i })),
+        chevronStyle: { display: 'flex', flexShrink: 0, transition: 'transform 0.3s ease', transform: activeFaq === i ? 'rotate(180deg)' : 'rotate(0deg)' },
+        panelStyle: {
+          maxHeight: activeFaq === i ? '200px' : '0px',
+          overflow: 'hidden',
+          transition: 'max-height 0.35s ease'
+        }
+      })),
+      footerCols: this.footerColsData,
+      socials: this.socialsData.map(s => ({ ...s, html: { __html: s.svg } }))
+    };
+  }
+}
+</script>
+</body>
+</html>
